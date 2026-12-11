@@ -1,4 +1,6 @@
-# Calendar app
+# SyncDay
+
+Your calendar, synced everywhere — even offline.
 
 - `mobile/` — React Native app (Expo SDK 58, Expo Router, react-native-calendars, expo-notifications)
 - `server/` — Node.js API (Express 5, Mongoose, JWT login) backed by MongoDB
@@ -8,8 +10,8 @@
 Pick one and put its connection string in `server/.env` as `MONGODB_URI`:
 
 - **MongoDB Atlas (easiest, free):** create a free cluster at mongodb.com/atlas, add a database user,
-  allow your IP under *Network Access*, and copy the `mongodb+srv://...` string. Add `/calendar_app` before the `?`.
-- **Local:** install MongoDB Community Server; the default `mongodb://127.0.0.1:27017/calendar_app` then works.
+  allow your IP under *Network Access*, and copy the `mongodb+srv://...` string. Add `/syncday` before the `?`.
+- **Local:** install MongoDB Community Server; the default `mongodb://127.0.0.1:27017/syncday` then works.
 
 `server/.env` was created for you with a random `JWT_SECRET`. Don't commit it.
 

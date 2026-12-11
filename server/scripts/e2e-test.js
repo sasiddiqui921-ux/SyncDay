@@ -160,7 +160,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check("another account can't see this user's events", phoneX.visible().length === 0);
 
   // --- Clean up the throwaway accounts ---
-  await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_DB || 'calendar_app' });
+  await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_DB || 'syncday' });
   const users = await User.find({ email: { $in: [email, `other-${email}`] } });
   await Event.deleteMany({ user: { $in: users.map((u) => u._id) } });
   await User.deleteMany({ _id: { $in: users.map((u) => u._id) } });

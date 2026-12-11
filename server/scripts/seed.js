@@ -1,5 +1,5 @@
 // Creates a demo account with sample events (dates relative to today).
-// Usage: npm run seed            -> demo@calendar.app / demo123
+// Usage: npm run seed            -> demo@syncday.app / demo123
 // Running it again resets the demo account's events.
 require('dotenv').config({ quiet: true });
 const mongoose = require('mongoose');
@@ -7,7 +7,7 @@ const bcrypt = require('bcryptjs');
 const User = require('../src/models/User');
 const Event = require('../src/models/Event');
 
-const EMAIL = process.env.SEED_EMAIL || 'demo@calendar.app';
+const EMAIL = process.env.SEED_EMAIL || 'demo@syncday.app';
 const PASSWORD = process.env.SEED_PASSWORD || 'demo123';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -53,7 +53,7 @@ const samples = [
 ];
 
 (async () => {
-  await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_DB || 'calendar_app' });
+  await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_DB || 'syncday' });
   let user = await User.findOne({ email: EMAIL });
   if (!user) user = await User.create({ name: 'Demo User', email: EMAIL, passwordHash: await bcrypt.hash(PASSWORD, 10) });
   await Event.deleteMany({ user: user._id });

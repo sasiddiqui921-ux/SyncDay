@@ -26,7 +26,7 @@ app.use((err, req, res, next) => {
 
 mongoose
   // dbName overrides any database name in the URI, so data never lands in Atlas's default "test" db.
-  .connect(MONGODB_URI, { dbName: process.env.MONGODB_DB || 'calendar_app' })
+  .connect(MONGODB_URI, { dbName: process.env.MONGODB_DB || 'syncday' })
   .then(() => {
     // 0.0.0.0 so a phone on the same Wi-Fi can reach this computer.
     app.listen(PORT, '0.0.0.0', () => console.log(`API listening on http://0.0.0.0:${PORT}`));
