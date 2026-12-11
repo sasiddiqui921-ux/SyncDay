@@ -5,6 +5,32 @@ Your calendar, synced everywhere — even offline.
 - `mobile/` — React Native app (Expo SDK 58, Expo Router, react-native-calendars, expo-notifications)
 - `server/` — Node.js API (Express 5, Mongoose, JWT login) backed by MongoDB
 
+A full write-up of the tech stack, features and screens is in [docs/SyncDay-Report.pdf](docs/SyncDay-Report.pdf).
+
+## Screenshots
+
+| Calendar | Agenda | New event |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/calendar.jpeg" width="230" alt="Month view with colored event dots and the selected day's events"> | <img src="docs/screenshots/agenda.jpeg" width="230" alt="Agenda grouped by Today, Tomorrow and later days"> | <img src="docs/screenshots/new-event.jpeg" width="230" alt="Event form with date, time, repeat, reminders, category and color"> |
+| Month view with a colored dot per event | Upcoming events grouped by day | Repeats, several reminders, category, color |
+
+| Search | Settings | Login |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/search.jpeg" width="230" alt="Search with keyword, category and date-range filters"> | <img src="docs/screenshots/settings.jpeg" width="230" alt="Settings with account, sync status, theme and reminders"> | <img src="docs/screenshots/login.jpeg" width="230" alt="Login screen with sign up and continue without account"> |
+| Keyword, #tag, category and date filters | Sync status, dark mode, accent colors | Log in, sign up, or use it offline |
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Mobile app | React Native 0.88, React 19, Expo SDK 58, Expo Router (file-based navigation) |
+| Calendar UI | react-native-calendars (multi-dot month view) |
+| Reminders | expo-notifications (local, scheduled, with Snooze / Done action buttons) |
+| On-device storage | AsyncStorage (events, offline queue), expo-secure-store (login token) |
+| Connectivity | @react-native-community/netinfo (sync when the internet returns) |
+| Backend | Node.js 24, Express 5, JWT auth (jsonwebtoken), bcryptjs password hashing |
+| Database | MongoDB (Atlas) via Mongoose 9 |
+
 ## 1. Database
 
 Pick one and put its connection string in `server/.env` as `MONGODB_URI`:
@@ -24,6 +50,16 @@ npm run dev        # restarts on changes (or: npm start)
 
 You should see `API listening on http://0.0.0.0:4000`.
 Windows may ask whether Node.js can use the network: allow it on **private networks**, or your phone can't reach it.
+
+### Sample data and tests
+
+With the server running, in a second terminal:
+
+```bash
+cd server
+npm run seed       # demo account demo@syncday.app / demo123 with 15 sample events (re-run to reset)
+npm run test:e2e   # 24 checks: sign up, login, two-phone sync, offline queue, conflicts, deletes, privacy
+```
 
 ## 3. Run the app in Expo Go
 
