@@ -5,18 +5,16 @@ Your calendar, synced everywhere — even offline.
 - `mobile/` — React Native app (Expo SDK 58, Expo Router, react-native-calendars, expo-notifications)
 - `server/` — Node.js API (Express 5, Mongoose, JWT login) backed by MongoDB
 
-A full write-up of the tech stack, features and screens is in [docs/SyncDay-Report.pdf](docs/SyncDay-Report.pdf).
-
 ## Screenshots
 
 | Calendar | Agenda | New event |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/calendar.jpeg" width="230" alt="Month view with colored event dots and the selected day's events"> | <img src="docs/screenshots/agenda.jpeg" width="230" alt="Agenda grouped by Today, Tomorrow and later days"> | <img src="docs/screenshots/new-event.jpeg" width="230" alt="Event form with date, time, repeat, reminders, category and color"> |
+| <img src="screenshots/calendar.jpeg" width="230" alt="Month view with colored event dots and the selected day's events"> | <img src="screenshots/agenda.jpeg" width="230" alt="Agenda grouped by Today, Tomorrow and later days"> | <img src="screenshots/new-event.jpeg" width="230" alt="Event form with date, time, repeat, reminders, category and color"> |
 | Month view with a colored dot per event | Upcoming events grouped by day | Repeats, several reminders, category, color |
 
 | Search | Settings | Login |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/search.jpeg" width="230" alt="Search with keyword, category and date-range filters"> | <img src="docs/screenshots/settings.jpeg" width="230" alt="Settings with account, sync status, theme and reminders"> | <img src="docs/screenshots/login.jpeg" width="230" alt="Login screen with sign up and continue without account"> |
+| <img src="screenshots/search.jpeg" width="230" alt="Search with keyword, category and date-range filters"> | <img src="screenshots/settings.jpeg" width="230" alt="Settings with account, sync status, theme and reminders"> | <img src="screenshots/login.jpeg" width="230" alt="Login screen with sign up and continue without account"> |
 | Keyword, #tag, category and date filters | Sync status, dark mode, accent colors | Log in, sign up, or use it offline |
 
 ## Tech stack
